@@ -30,7 +30,7 @@
     }
 
     /* ==========================================================
-       PRELOADER 17 PECAHAN -> MENYATU (8 DETIK, MURNI LOGO)
+       PRELOADER 17 PECAHAN + POWER WOW RINGAN (8 DETIK, GPU-ONLY)
        ========================================================== */
     #loader {
       position: fixed;
@@ -51,6 +51,84 @@
       pointer-events: none;
     }
 
+    /* Wadah efek ledakan energi ringan saat impact (tanpa lingkaran statis) */
+    .fx-burst {
+      position: absolute;
+      width: min(304px, 76vw);
+      aspect-ratio: 1 / 1;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .shockwave {
+      position: absolute;
+      width: 68%;
+      height: 68%;
+      border-radius: 50%;
+      border: 2.5px solid rgba(37, 99, 235, 0.72);
+      opacity: 0;
+      transform: scale(0.45) translateZ(0);
+      will-change: transform, opacity;
+      animation: shockBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) 5.95s 1;
+    }
+
+    .shockwave.gold {
+      border-width: 2px;
+      border-color: rgba(245, 158, 11, 0.78);
+      animation: shockBurstGold 1.05s cubic-bezier(0.16, 1, 0.3, 1) 6.06s 1;
+    }
+
+    /* 12 percikan energi radial murni CSS transform */
+    .spark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      margin: -3px 0 0 -3px;
+      border-radius: 50%;
+      background: #2563eb;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: sparkShot 0.8s cubic-bezier(0.16, 1, 0.3, 1) 5.96s 1;
+    }
+
+    .spark.alt { background: #f59e0b; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; }
+    .spark.rose { background: #e11d48; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; }
+
+    .spark:nth-of-type(3)  { --dx: 0px;    --dy: -165px; }
+    .spark:nth-of-type(4)  { --dx: 85px;   --dy: -145px; }
+    .spark:nth-of-type(5)  { --dx: 148px;  --dy: -82px;  }
+    .spark:nth-of-type(6)  { --dx: 168px;  --dy: 0px;    }
+    .spark:nth-of-type(7)  { --dx: 148px;  --dy: 84px;   }
+    .spark:nth-of-type(8)  { --dx: 82px;   --dy: 145px;  }
+    .spark:nth-of-type(9)  { --dx: 0px;    --dy: 162px;  }
+    .spark:nth-of-type(10) { --dx: -84px;  --dy: 142px;  }
+    .spark:nth-of-type(11) { --dx: -148px; --dy: 82px;   }
+    .spark:nth-of-type(12) { --dx: -168px; --dy: 0px;    }
+    .spark:nth-of-type(13) { --dx: -145px; --dy: -84px;  }
+    .spark:nth-of-type(14) { --dx: -82px;  --dy: -146px; }
+
+    @keyframes shockBurst {
+      0%   { opacity: 0; transform: scale(0.45) translateZ(0); }
+      18%  { opacity: 0.9; }
+      100% { opacity: 0; transform: scale(2.05) translateZ(0); }
+    }
+    @keyframes shockBurstGold {
+      0%   { opacity: 0; transform: scale(0.42) translateZ(0); }
+      22%  { opacity: 0.85; }
+      100% { opacity: 0; transform: scale(2.35) translateZ(0); }
+    }
+    @keyframes sparkShot {
+      0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(0.4); }
+      18%  { opacity: 1; }
+      100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(1.1); }
+    }
+
+    /* Wadah murni logo dengan impact recoil */
     .logo-stage {
       position: relative;
       width: min(304px, 76vw);
@@ -59,9 +137,10 @@
       opacity: 0;
       transform: scale(0.92) translateZ(0);
       will-change: transform, opacity;
+      z-index: 2;
       animation:
         stageIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards,
-        stagePower 0.75s cubic-bezier(0.22, 1, 0.36, 1) 6.05s forwards;
+        stageImpact 0.85s cubic-bezier(0.22, 1, 0.36, 1) 5.88s forwards;
     }
 
     .piece {
@@ -153,8 +232,8 @@
     /* Kunci penuh setelah 17 pecahan menyatu */
     .p-full {
       animation:
-        lockFull 0.28s ease 5.95s forwards,
-        finalBounce 0.8s cubic-bezier(0.22, 1, 0.36, 1) 6.05s forwards;
+        lockFull 0.25s ease 5.95s forwards,
+        finalBounce 0.8s cubic-bezier(0.22, 1, 0.36, 1) 5.95s forwards;
     }
 
     /* Sapuan kilau lewat penuh tanpa pernah berhenti di layar */
@@ -164,7 +243,7 @@
       pointer-events: none;
       overflow: hidden;
       opacity: 0;
-      animation: sheenWrap 1.25s ease 6.25s 1;
+      animation: sheenWrap 1.2s ease 6.2s 1;
     }
     .sheen::after {
       content: '';
@@ -176,12 +255,12 @@
       background: linear-gradient(
         108deg,
         transparent 0%,
-        rgba(255, 255, 255, 0.85) 50%,
+        rgba(255, 255, 255, 0.88) 50%,
         transparent 100%
       );
       transform: translate3d(-160%, 0, 0) skewX(-22deg);
       will-change: transform;
-      animation: sheenGo 1.25s cubic-bezier(0.22, 1, 0.36, 1) 6.25s 1;
+      animation: sheenGo 1.2s cubic-bezier(0.22, 1, 0.36, 1) 6.2s 1;
     }
 
     @keyframes sheenWrap {
@@ -199,10 +278,11 @@
       0%   { opacity: 0; transform: scale(0.92) translateZ(0); }
       100% { opacity: 1; transform: scale(1) translateZ(0); }
     }
-    @keyframes stagePower {
+    @keyframes stageImpact {
       0%   { transform: scale(1) translateZ(0); }
-      32%  { transform: scale(1.075) translateZ(0); }
-      65%  { transform: scale(0.985) translateZ(0); }
+      14%  { transform: scale(0.94) translateZ(0); }
+      38%  { transform: scale(1.1) translateZ(0); }
+      68%  { transform: scale(0.98) translateZ(0); }
       100% { transform: scale(1) translateZ(0); }
     }
 
@@ -248,11 +328,11 @@
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
     @keyframes lockFull {
-      to { opacity: 1; filter: drop-shadow(0 12px 26px rgba(15, 23, 42, 0.14)); }
+      to { opacity: 1; filter: drop-shadow(0 14px 28px rgba(15, 23, 42, 0.16)); }
     }
     @keyframes finalBounce {
       0%   { transform: scale(1) translateZ(0); }
-      40%  { transform: scale(1.05) translateZ(0); }
+      38%  { transform: scale(1.06) translateZ(0); }
       100% { transform: scale(1.01) translateZ(0); }
     }
 
@@ -344,6 +424,24 @@
 <body>
 
   <div id="loader">
+    <!-- Efek Power Wow Ringan (muncul sesaat di detik 5.95s lalu langsung hilang) -->
+    <div id="fx-burst" class="fx-burst" aria-hidden="true">
+      <div class="shockwave"></div>
+      <div class="shockwave gold"></div>
+      <span class="spark"></span>
+      <span class="spark alt"></span>
+      <span class="spark rose"></span>
+      <span class="spark"></span>
+      <span class="spark alt"></span>
+      <span class="spark rose"></span>
+      <span class="spark"></span>
+      <span class="spark alt"></span>
+      <span class="spark rose"></span>
+      <span class="spark"></span>
+      <span class="spark alt"></span>
+      <span class="spark rose"></span>
+    </div>
+
     <div class="logo-stage" aria-label="Memuat My GTK 37">
       <img class="piece p-book-l logo-img" decoding="async" alt="" />
       <img class="piece p-book-r logo-img" decoding="async" alt="" />
@@ -406,11 +504,18 @@
         imgs[0].decode().catch(function () {});
       }
 
+      // Bersihkan node efek kilau & burst setelah animasinya lewat agar DOM bersih
       const sheenEl = document.getElementById('sheen');
       if (sheenEl) {
         sheenEl.addEventListener('animationend', function () {
           sheenEl.remove();
         }, { once: true });
+      }
+      const fxBurst = document.getElementById('fx-burst');
+      if (fxBurst) {
+        setTimeout(function () {
+          fxBurst.remove();
+        }, 7250);
       }
 
       const GAS_URL = "https://script.google.com/macros/s/AKfycbxm6M6zKgfs-kVv8F2XpVZcHnL1VJ3nazRiwTar4z0FTLlPZIyeT-AVr0zk27PJNohTpg/exec";
