@@ -30,7 +30,7 @@
     }
 
     /* ==========================================================
-       PRELOADER 14 PECAHAN -> MENYATU (6 DETIK, PUTIH, RINGAN)
+       PRELOADER 14 PECAHAN -> MENYATU (6 DETIK, MURNI LOGO)
        ========================================================== */
     #loader {
       position: fixed;
@@ -99,24 +99,18 @@
       animation-delay: 4.48s;
     }
 
-    /* Underan putih penuh berbentuk lingkaran */
-    .plate {
+    /* Wadah murni logo (tanpa lingkaran putih di belakang) */
+    .logo-stage {
       position: relative;
       width: min(304px, 76vw);
       aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.06);
-      box-shadow:
-        0 18px 48px rgba(15, 23, 42, 0.08),
-        0 0 0 10px rgba(37, 99, 235, 0.03);
       overflow: hidden;
       opacity: 0;
-      transform: scale(0.42) translateZ(0);
+      transform: scale(0.92) translateZ(0);
       will-change: transform, opacity;
       animation:
-        plateIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards,
-        plateSnap 0.6s cubic-bezier(0.22, 1, 0.36, 1) 4.35s forwards;
+        stageIn 0.5s ease-out 0.1s forwards,
+        stageSnap 0.6s cubic-bezier(0.22, 1, 0.36, 1) 4.35s forwards;
     }
 
     .piece {
@@ -232,11 +226,11 @@
       100% { opacity: 0; transform: scale(1.75) translateZ(0); }
     }
 
-    @keyframes plateIn {
-      0%   { opacity: 0; transform: scale(0.42) translateZ(0); }
+    @keyframes stageIn {
+      0%   { opacity: 0; transform: scale(0.92) translateZ(0); }
       100% { opacity: 1; transform: scale(1) translateZ(0); }
     }
-    @keyframes plateSnap {
+    @keyframes stageSnap {
       0%   { transform: scale(1) translateZ(0); }
       38%  { transform: scale(1.055) translateZ(0); }
       100% { transform: scale(1) translateZ(0); }
@@ -283,7 +277,9 @@
       0%   { opacity: 0; transform: translate3d(52px, 16px, 0); }
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
-    @keyframes lockFull { to { opacity: 1; } }
+    @keyframes lockFull {
+      to { opacity: 1; filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.12)); }
+    }
     @keyframes finalBounce {
       0%   { transform: scale(1) translateZ(0); }
       45%  { transform: scale(1.045) translateZ(0); }
@@ -382,7 +378,7 @@
     <div class="shock-lite" aria-hidden="true"></div>
     <div class="shock-lite s2" aria-hidden="true"></div>
 
-    <div class="plate" aria-label="Memuat My GTK 37">
+    <div class="logo-stage" aria-label="Memuat My GTK 37">
       <img class="piece p-book logo-img" decoding="async" alt="" />
       <img class="piece p-left-top logo-img" decoding="async" alt="" />
       <img class="piece p-left-mid logo-img" decoding="async" alt="" />
